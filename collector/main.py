@@ -23,7 +23,7 @@ class Tables(HTMLParser):
             self.tables[-1].append(self.row); self.row=None
         elif tag=="table": self.depth=max(0,self.depth-1)
 
-def probe():
+def probe(URL):
     result={"source":URL,"checked_at":datetime.now(timezone.utc).isoformat()}
     try:
         req=urllib.request.Request(URL,headers={"User-Agent":"ProjectF-Collector/0.1 (public sports data connectivity test)"})
@@ -52,7 +52,7 @@ def probe():
     return result
 
 # Run once per process; public endpoint exposes diagnostics only, never player data.
-RESULT=probe()
+RESULT={"tests":[probe(URL),probe("https://aplisboa.assyssoftware.es/intranet/web/partido.asp?id=9830")]}
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path not in ("/","/healthz"):
