@@ -31,6 +31,7 @@ def probe():
             raw=r.read(2000001)
             if len(raw)>2000000: raise ValueError("Response exceeds test limit")
             parser=Tables(); parser.feed(raw.decode(r.headers.get_content_charset() or "windows-1252",errors="replace"))
+            print("ASSYS_TABLES "+json.dumps(parser.tables,ensure_ascii=False),flush=True)
             result.update(status=r.status, bytes=len(raw), table_count=len(parser.tables), row_counts=[len(t) for t in parser.tables], final_url=r.geturl())
     except Exception as e:
         result.update(error_type=type(e).__name__,error=str(e))
